@@ -1,0 +1,134 @@
+{
+  "_nota": "Temarios de las asignaturas de 1º de DAW/DAM. Están basados en el currículo oficial, pero cada centro los organiza a su manera: cámbialos para que coincidan con tu programación. El 'id' es el que se usa en los enlaces (asignaturas.html#id).",
+  "asignaturas": [
+    {
+      "id": "programacion",
+      "nombre": "Programación",
+      "nombreCompleto": "Programación",
+      "resumen": "Aprender a resolver problemas con código: desde las variables y los bucles hasta la programación orientada a objetos. Normalmente se trabaja con Java.",
+      "temas": [
+        { "titulo": "Introducción a la programación", "puntos": ["Algoritmos y pseudocódigo", "Lenguajes compilados e interpretados", "El primer programa en Java"] },
+        { "titulo": "Variables, tipos de datos y operadores", "puntos": ["Tipos primitivos", "Constantes", "Conversiones entre tipos", "Entrada y salida por consola"] },
+        { "titulo": "Estructuras de control", "puntos": ["Condicionales: if y switch", "Bucles: for, while y do-while", "Break y continue"] },
+        { "titulo": "Clases y objetos", "puntos": ["Atributos y métodos", "Constructores", "Encapsulación: getters y setters", "Static"] },
+        { "titulo": "Arrays y cadenas", "puntos": ["Arrays de una y dos dimensiones", "Recorrer y ordenar", "La clase String y sus métodos"] },
+        { "titulo": "Herencia, polimorfismo e interfaces", "puntos": ["Extends y super", "Sobrescritura de métodos", "Clases abstractas", "Interfaces"] },
+        { "titulo": "Colecciones y genéricos", "puntos": ["List, Set y Map", "ArrayList y HashMap", "Iteradores", "Tipos genéricos"] },
+        { "titulo": "Excepciones", "puntos": ["try, catch y finally", "Lanzar excepciones con throw", "Excepciones propias"] },
+        { "titulo": "Ficheros", "puntos": ["Leer y escribir ficheros de texto", "Flujos de datos", "Serialización de objetos"] },
+        { "titulo": "Acceso a bases de datos", "puntos": ["Conexión con JDBC", "Consultas desde Java", "Sentencias preparadas"] }
+      ]
+    },
+    {
+      "id": "lenguaje-de-marcas",
+      "nombre": "Lenguaje de Marcas",
+      "nombreCompleto": "Lenguajes de Marcas y Sistemas de Gestión de Información",
+      "resumen": "Cómo se estructura y se intercambia la información en la web: HTML y CSS para las páginas, XML y JSON para los datos.",
+      "temas": [
+        { "titulo": "Lenguajes de marcas", "puntos": ["Qué son y para qué sirven", "Clasificación", "Etiquetas, atributos y elementos"] },
+        { "titulo": "HTML", "puntos": ["Estructura de un documento", "Etiquetas semánticas", "Enlaces, imágenes y tablas", "Formularios"] },
+        { "titulo": "CSS", "puntos": ["Selectores y especificidad", "Modelo de caja", "Maquetación con Flexbox y Grid", "Diseño adaptable (media queries)"] },
+        { "titulo": "XML", "puntos": ["Sintaxis", "Documentos bien formados", "Espacios de nombres"] },
+        { "titulo": "Validación de XML", "puntos": ["DTD", "XML Schema (XSD)", "Documentos válidos"] },
+        { "titulo": "Consultas sobre XML", "puntos": ["XPath", "XQuery"] },
+        { "titulo": "Transformaciones con XSLT", "puntos": ["Plantillas", "Convertir XML en HTML"] },
+        { "titulo": "JSON y sindicación", "puntos": ["Sintaxis de JSON", "JSON frente a XML", "RSS y Atom"] },
+        { "titulo": "Sistemas de gestión de información", "puntos": ["ERP y CRM", "Importar y exportar datos"] }
+      ]
+    },
+    {
+      "id": "entornos-de-desarrollo",
+      "nombre": "Entornos de Desarrollo",
+      "nombreCompleto": "Entornos de Desarrollo",
+      "resumen": "Las herramientas y métodos para hacer software de forma profesional: IDE, pruebas, control de versiones y diagramas UML.",
+      "temas": [
+        { "titulo": "Desarrollo de software", "puntos": ["Ciclo de vida del software", "Metodologías: cascada y ágiles", "Fases de un proyecto"] },
+        { "titulo": "Entornos de desarrollo (IDE)", "puntos": ["Instalación y configuración", "Funciones de un IDE", "Plugins"] },
+        { "titulo": "Depuración", "puntos": ["Puntos de ruptura", "Ejecución paso a paso", "Inspeccionar variables"] },
+        { "titulo": "Pruebas", "puntos": ["Caja blanca y caja negra", "Casos de prueba", "Pruebas unitarias con JUnit"] },
+        { "titulo": "Control de versiones con Git", "puntos": ["Repositorios y commits", "Ramas y fusiones", "GitHub"] },
+        { "titulo": "Refactorización y documentación", "puntos": ["Código limpio", "Refactorizaciones habituales", "Javadoc"] },
+        { "titulo": "UML: diagramas de clases", "puntos": ["Clases, atributos y métodos", "Relaciones: asociación, herencia, composición"] },
+        { "titulo": "UML: diagramas de comportamiento", "puntos": ["Casos de uso", "Diagramas de secuencia", "Diagramas de actividad y de estados"] }
+      ]
+    },
+    {
+      "id": "sistemas-informaticos",
+      "nombre": "Sistemas Informáticos",
+      "nombreCompleto": "Sistemas Informáticos",
+      "resumen": "Lo que hay por debajo de las aplicaciones: el hardware, los sistemas operativos, las redes y cómo mantenerlo todo seguro.",
+      "temas": [
+        { "titulo": "Hardware", "puntos": ["Componentes del ordenador", "Arquitectura Von Neumann", "Periféricos"] },
+        { "titulo": "Representación de la información", "puntos": ["Binario, octal y hexadecimal", "Unidades de medida", "Codificación de caracteres"] },
+        { "titulo": "Sistemas operativos", "puntos": ["Funciones de un sistema operativo", "Tipos", "Procesos y memoria"] },
+        { "titulo": "Instalación y virtualización", "puntos": ["Instalar Windows y Linux", "Máquinas virtuales", "Particiones y sistemas de ficheros"] },
+        { "titulo": "Usuarios, permisos y ficheros", "puntos": ["Cuentas y grupos", "Permisos en Windows y Linux", "Árbol de directorios"] },
+        { "titulo": "Línea de comandos y scripts", "puntos": ["Comandos básicos de Bash", "PowerShell", "Scripts sencillos"] },
+        { "titulo": "Redes", "puntos": ["Modelo TCP/IP", "Direcciones IP y máscaras", "Configurar una red", "DNS y DHCP"] },
+        { "titulo": "Seguridad y mantenimiento", "puntos": ["Copias de seguridad", "Actualizaciones", "Antivirus y cortafuegos"] }
+      ]
+    },
+    {
+      "id": "sostenibilidad",
+      "nombre": "Sostenibilidad",
+      "nombreCompleto": "Sostenibilidad Aplicada al Sistema Productivo",
+      "resumen": "El impacto ambiental y social de la actividad productiva, y cómo puede reducirse, también en el sector tecnológico.",
+      "temas": [
+        { "titulo": "Desarrollo sostenible", "puntos": ["Qué es la sostenibilidad", "La Agenda 2030", "Los Objetivos de Desarrollo Sostenible (ODS)"] },
+        { "titulo": "Impacto ambiental", "puntos": ["Impacto de la actividad productiva", "Recursos naturales", "Contaminación"] },
+        { "titulo": "Economía circular", "puntos": ["Las R: reducir, reutilizar, reciclar", "Ciclo de vida de un producto"] },
+        { "titulo": "Energía y huella de carbono", "puntos": ["Eficiencia energética", "Energías renovables", "Calcular la huella de carbono"] },
+        { "titulo": "Sostenibilidad en el sector TIC", "puntos": ["Green IT", "Consumo de los centros de datos", "Residuos electrónicos"] },
+        { "titulo": "Responsabilidad social", "puntos": ["Responsabilidad social corporativa", "Ética en la empresa"] }
+      ]
+    },
+    {
+      "id": "ipe",
+      "nombre": "IPE",
+      "nombreCompleto": "Itinerario Personal para la Empleabilidad I",
+      "resumen": "Prepararte para el mundo laboral: conocerte, buscar empleo y entender tus derechos como trabajador.",
+      "temas": [
+        { "titulo": "Autoconocimiento y proyecto profesional", "puntos": ["Competencias y habilidades", "Intereses y objetivos"] },
+        { "titulo": "Itinerarios formativos y profesionales", "puntos": ["Opciones de formación", "Salidas profesionales del ciclo"] },
+        { "titulo": "Búsqueda de empleo", "puntos": ["Currículum y carta de presentación", "Portales de empleo", "La entrevista"] },
+        { "titulo": "El contrato de trabajo", "puntos": ["La relación laboral", "Tipos de contrato", "Derechos y deberes"] },
+        { "titulo": "Jornada, salario y nómina", "puntos": ["Jornada y descansos", "Vacaciones y permisos", "Leer una nómina"] },
+        { "titulo": "Seguridad Social", "puntos": ["Qué cubre", "Afiliación y cotización", "Prestaciones"] },
+        { "titulo": "Prevención de riesgos laborales", "puntos": ["Riesgos en el puesto de trabajo", "Medidas de prevención", "Primeros auxilios"] },
+        { "titulo": "Trabajo en equipo", "puntos": ["Equipos eficaces", "Comunicación", "Gestión de conflictos"] }
+      ]
+    },
+    {
+      "id": "base-de-datos",
+      "nombre": "Base de Datos",
+      "nombreCompleto": "Bases de Datos",
+      "resumen": "Diseñar bases de datos, guardar información en ellas y consultarla con SQL.",
+      "temas": [
+        { "titulo": "Sistemas de almacenamiento", "puntos": ["Ficheros frente a bases de datos", "Sistemas gestores (SGBD)", "Tipos de bases de datos"] },
+        { "titulo": "Modelo entidad-relación", "puntos": ["Entidades, atributos y relaciones", "Cardinalidad", "Diagramas E/R"] },
+        { "titulo": "Modelo relacional", "puntos": ["Tablas, claves primarias y foráneas", "Pasar de E/R a tablas"] },
+        { "titulo": "Normalización", "puntos": ["Dependencias", "Primera, segunda y tercera forma normal"] },
+        { "titulo": "SQL: crear tablas (DDL)", "puntos": ["CREATE, ALTER y DROP", "Tipos de datos", "Restricciones"] },
+        { "titulo": "SQL: consultas", "puntos": ["SELECT y WHERE", "Ordenar y filtrar", "Funciones"] },
+        { "titulo": "SQL: consultas avanzadas", "puntos": ["JOIN", "GROUP BY y HAVING", "Subconsultas"] },
+        { "titulo": "SQL: modificar datos y transacciones", "puntos": ["INSERT, UPDATE y DELETE", "COMMIT y ROLLBACK"] },
+        { "titulo": "Programación en la base de datos", "puntos": ["Procedimientos y funciones", "Triggers", "Vistas"] },
+        { "titulo": "Otras bases de datos", "puntos": ["Bases de datos objeto-relacionales", "Introducción a NoSQL"] }
+      ]
+    },
+    {
+      "id": "digitalizacion",
+      "nombre": "Digitalización",
+      "nombreCompleto": "Digitalización Aplicada a los Sectores Productivos",
+      "resumen": "Cómo las tecnologías digitales están cambiando las empresas y los sectores productivos.",
+      "temas": [
+        { "titulo": "La transformación digital", "puntos": ["Qué es la digitalización", "Industria 4.0"] },
+        { "titulo": "Tecnologías habilitadoras", "puntos": ["Cloud computing", "Internet de las cosas (IoT)", "Inteligencia artificial", "Big data y blockchain"] },
+        { "titulo": "Los datos", "puntos": ["El valor de los datos", "Análisis y visualización"] },
+        { "titulo": "Ciberseguridad", "puntos": ["Amenazas habituales", "Buenas prácticas", "Protección de datos"] },
+        { "titulo": "Entornos de trabajo digitales", "puntos": ["Herramientas colaborativas", "Teletrabajo"] },
+        { "titulo": "Proyecto de digitalización", "puntos": ["Analizar un sector productivo", "Proponer mejoras digitales"] }
+      ]
+    }
+  ]
+}

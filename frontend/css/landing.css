@@ -1,0 +1,348 @@
+/* ==========================================================================
+   Landing page
+   ========================================================================== */
+
+/* --- Portada ------------------------------------------------------------ */
+
+.portada {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--nav-alto) + 2rem) var(--lado) 6rem;
+  overflow: clip;
+  text-align: center;
+}
+
+.portada__contenido {
+  position: relative;
+  max-width: 58rem;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.portada__titulo {
+  font-size: var(--t-5);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 96;
+  text-wrap: balance;
+}
+
+.portada__texto {
+  max-width: 36rem;
+  color: var(--texto-suave);
+  font-size: var(--t-2);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.portada__boton {
+  margin-top: 0.75rem;
+}
+
+.portada__scroll {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--texto-suave);
+  font-size: var(--t-0);
+}
+
+.portada__scroll-linea {
+  width: 1px;
+  height: 2.5rem;
+  background: linear-gradient(var(--texto-suave), transparent);
+}
+
+/* --- Cinta de módulos --------------------------------------------------- */
+
+.modulos {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  border-block: 1px solid var(--borde);
+  overflow: clip;
+}
+
+.cinta {
+  display: flex;
+  white-space: nowrap;
+}
+
+.cinta__fila {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.cinta__fila li {
+  display: flex;
+  align-items: center;
+  padding-right: 0.6em;
+}
+
+/* Separador: un punto de luz entre asignaturas */
+.cinta__fila li::after {
+  content: "";
+  width: 0.22em;
+  height: 0.22em;
+  margin-left: 0.6em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul), var(--morado));
+  box-shadow: 0 0 12px rgba(157, 92, 255, 0.8);
+}
+
+.cinta--secundaria .cinta__fila {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--texto-suave);
+}
+
+/* Los nombres son enlaces a su temario (asignaturas.html#...).
+   Los colores se ponen en el propio enlace y también en :visited. Si solo se
+   heredan de la lista, Chrome puede perderlos cuando el enlace ya está
+   visitado y pintar el contorno en negro (el color por defecto). */
+.cinta__fila a,
+.cinta__fila a:visited {
+  color: var(--texto);
+  text-decoration: none;
+  transition: color 0.3s, -webkit-text-stroke-color 0.3s, text-shadow 0.3s;
+}
+
+.cinta--secundaria .cinta__fila a,
+.cinta--secundaria .cinta__fila a:visited {
+  color: transparent;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: var(--texto-suave);
+}
+
+.cinta__fila a:hover,
+.cinta__fila a:focus-visible {
+  color: #c4bcff;
+  text-shadow: 0 0 24px rgb(157 92 255 / 0.55);
+}
+
+.cinta--secundaria .cinta__fila a:hover {
+  color: transparent;
+  -webkit-text-stroke-color: var(--acento);
+  text-shadow: none;
+}
+
+/* --- Demo fijada -------------------------------------------------------- */
+
+.demo {
+  padding: 0 var(--lado);
+}
+
+.demo__interior {
+  min-height: 100svh;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: calc(var(--nav-alto) + 1rem) 0 2rem;
+}
+
+.demo__texto {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 28rem;
+}
+
+.demo__texto h2 {
+  font-size: var(--t-4);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.demo__texto p {
+  color: var(--texto-suave);
+  font-size: var(--t-2);
+  line-height: 1.45;
+}
+
+/* Ventana de chat de ejemplo */
+.ventana {
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  background: rgba(18, 21, 47, 0.6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+
+.ventana__barra {
+  display: flex;
+  gap: 6px;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.ventana__barra span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--borde);
+}
+
+.ventana__mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 27rem;
+  margin: 0;
+  padding: 1.5rem;
+  list-style: none;
+}
+
+.burbuja {
+  max-width: 88%;
+  line-height: 1.5;
+}
+
+.burbuja--usuario {
+  align-self: flex-end;
+  padding: 0.7rem 1rem;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--superficie-2);
+}
+
+.burbuja--bot {
+  align-self: flex-start;
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--acento);
+}
+
+.burbuja pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(9, 11, 31, 0.7);
+  overflow-x: auto;
+  font-family: var(--fuente-codigo);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #c9d3ea;
+}
+
+@media (max-width: 56rem) {
+  .demo__interior {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 5rem 0;
+  }
+  .ventana__mensajes {
+    min-height: 0;
+  }
+}
+
+/* --- Cómo funciona ------------------------------------------------------ */
+
+.pasos {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: clamp(5rem, 12vw, 9rem) var(--lado);
+}
+
+.pasos__titulo {
+  font-size: var(--t-4);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.pasos__lista {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paso {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--borde);
+}
+
+.paso__numero {
+  font-size: var(--t-3);
+  font-weight: 300;
+  color: var(--acento);
+  line-height: 1;
+}
+
+.paso h3 {
+  font-size: var(--t-2);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.paso p {
+  color: var(--texto-suave);
+  max-width: 32ch;
+}
+
+@media (max-width: 48rem) {
+  .pasos__lista {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Llamada final ------------------------------------------------------ */
+
+.final {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: clamp(5rem, 12vw, 9rem) var(--lado);
+  text-align: center;
+  border-top: 1px solid var(--borde);
+}
+
+.final h2 {
+  font-size: var(--t-5);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.final p {
+  max-width: 34rem;
+  color: var(--texto-suave);
+  font-size: var(--t-2);
+  margin-bottom: 1rem;
+}
+
+/* --- Pie --------------------------------------------------------------- */
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--lado);
+  border-top: 1px solid var(--borde);
+  color: var(--texto-suave);
+  font-size: var(--t-0);
+}

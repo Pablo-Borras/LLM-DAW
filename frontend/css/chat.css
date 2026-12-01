@@ -1,0 +1,346 @@
+/* ==========================================================================
+   Página del chat
+   ========================================================================== */
+
+/* --- Fondo: halo central + haces de luz + motas (estilo Gemini / PS5) -----
+   Todo se mueve muy despacio con animaciones CSS (solo transform y opacity,
+   que son las que el navegador anima sin esfuerzo). Las motas van en un
+   canvas que dibuja js/fondo-chat.js. */
+
+.fondo-chat {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--fondo);
+  pointer-events: none;
+}
+
+.fondo-chat > * {
+  position: absolute;
+}
+
+/* El halo: una luz grande y difusa en el centro, como la de Gemini */
+.fondo-chat__halo {
+  left: 50%;
+  top: 56%;
+  width: 120vmax;
+  height: 80vmax;
+  translate: -50% -50%;
+  background:
+    radial-gradient(closest-side at 46% 52%, rgb(77 124 255 / 0.42), transparent),
+    radial-gradient(closest-side at 60% 44%, rgb(157 92 255 / 0.26), transparent 85%);
+  filter: blur(40px);
+  animation: halo-respirar 22s ease-in-out infinite alternate;
+}
+
+/* Los haces: franjas de luz que bajan en diagonal desde arriba (como la PS5) */
+.fondo-chat__haz {
+  top: -20vh;
+  width: 34vmax;
+  height: 150vh;
+  transform-origin: 50% 0;
+  /* Una elipse alargada con el foco arriba: se apaga suave hacia los lados y
+     hacia abajo y llega a 0 justo en el borde de la caja, así no hay bordes.
+     Los pasos imitan una curva suave (no una rampa recta, que deja líneas). */
+  background:
+    radial-gradient(
+      50% 100% at 50% 0%,
+      rgb(196 188 255 / 0.24) 0%,
+      rgb(160 150 255 / 0.19) 18%,
+      rgb(139 123 255 / 0.11) 38%,
+      rgb(110 140 255 / 0.05) 60%,
+      rgb(77 124 255 / 0.015) 80%,
+      transparent 100%
+    ),
+    /* un toque cian, un poco desplazado */
+    radial-gradient(
+      35% 80% at 62% 0%,
+      rgb(63 224 255 / 0.07) 0%,
+      rgb(63 224 255 / 0.03) 45%,
+      transparent 100%
+    );
+  /* El desenfoque crece con la pantalla (vmax), igual que el haz:
+     así se ve igual de suave en un móvil que en un monitor grande. */
+  filter: blur(2.5vmax);
+  mix-blend-mode: screen;
+}
+
+.fondo-chat__haz--1 {
+  left: 8%;
+  animation: haz-balanceo-1 26s ease-in-out infinite alternate;
+}
+
+.fondo-chat__haz--2 {
+  left: 22%;
+  width: 18vmax;
+  opacity: 0.6;
+  animation: haz-balanceo-2 34s ease-in-out infinite alternate;
+}
+
+.fondo-chat__motas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Bordes oscuros, para que la luz quede en el centro */
+.fondo-chat__vineta {
+  inset: 0;
+  background: radial-gradient(ellipse 75% 70% at 50% 52%, transparent 40%, rgb(5 6 18 / 0.85));
+}
+
+@keyframes halo-respirar {
+  0% {
+    transform: translate(-3%, 2%) scale(0.95);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(3%, -2%) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes haz-balanceo-1 {
+  0% {
+    transform: rotate(-32deg);
+    opacity: 0.75;
+  }
+  100% {
+    transform: rotate(-22deg);
+    opacity: 1;
+  }
+}
+
+@keyframes haz-balanceo-2 {
+  0% {
+    transform: rotate(-20deg);
+  }
+  100% {
+    transform: rotate(-30deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fondo-chat__halo,
+  .fondo-chat__haz {
+    animation: none;
+  }
+  .fondo-chat__haz--1 {
+    transform: rotate(-27deg);
+  }
+  .fondo-chat__haz--2 {
+    transform: rotate(-25deg);
+  }
+}
+
+.chat {
+  --ancho-chat: 46rem;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  padding: calc(var(--nav-alto) + 1rem) var(--lado) 1.25rem;
+}
+
+/* --- Título "Pregunta lo que quieras" ----------------------------------- */
+
+.chat__titulo {
+  font-size: clamp(2.3rem, 6vw + 0.5rem, 4.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 96;
+  text-align: center;
+}
+
+.quieras {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.quieras__texto {
+  display: inline-block;
+  /* El resalte es un brillo (text-shadow) que chat.js enciende y apaga */
+}
+
+/* --- Caja de escribir ---------------------------------------------------- */
+
+.chat__form {
+  width: min(100%, var(--ancho-chat));
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.25rem;
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  background: rgba(18, 21, 47, 0.65);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 30px 60px -35px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.2s;
+}
+
+.chat__form:focus-within {
+  border-color: var(--texto-suave);
+}
+
+.chat__form textarea {
+  flex: 1;
+  min-height: 2.75rem;
+  max-height: 12rem;
+  padding: 0.6rem 0;
+  border: 0;
+  background: transparent;
+  font-size: 1.075rem;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+}
+
+.chat__form textarea::placeholder {
+  color: var(--texto-suave);
+}
+
+.chat__enviar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul), var(--morado));
+  color: #fff;
+  box-shadow: 0 0 18px rgba(157, 92, 255, 0.45);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.chat__enviar:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.chat__enviar:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+/* --- Sugerencias --------------------------------------------------------- */
+
+.chat__sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: var(--ancho-chat);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat__sugerencias button {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: var(--t-0);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.chat__sugerencias button:hover {
+  color: var(--texto);
+  border-color: var(--texto-suave);
+  background: var(--superficie);
+}
+
+.chat__aviso {
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* --- Conversación -------------------------------------------------------- */
+
+.chat__mensajes {
+  display: none;
+  width: min(100%, var(--ancho-chat));
+  margin: 0;
+  padding: 1rem 0 2rem;
+  list-style: none;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mensaje {
+  max-width: 85%;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mensaje--usuario {
+  align-self: flex-end;
+  padding: 0.75rem 1.1rem;
+  border-radius: 18px 18px 4px 18px;
+  background: var(--superficie-2);
+}
+
+.mensaje--bot {
+  align-self: flex-start;
+  padding-left: 1rem;
+  border-left: 2px solid var(--acento);
+}
+
+.mensaje--error {
+  border-left-color: var(--acento-2);
+  color: var(--texto-suave);
+}
+
+/* Indicador de "escribiendo..." */
+.escribiendo {
+  display: inline-flex;
+  gap: 5px;
+  padding: 0.6rem 0;
+}
+
+.escribiendo span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--texto-suave);
+}
+
+/* --- Estado "conversando": la caja baja y aparecen los mensajes ---------- */
+
+.chat[data-estado="conversando"] {
+  justify-content: flex-start;
+}
+
+.chat[data-estado="conversando"] .chat__titulo,
+.chat[data-estado="conversando"] .chat__sugerencias {
+  display: none;
+}
+
+.chat[data-estado="conversando"] .chat__mensajes {
+  display: flex;
+  flex: 1;
+}
+
+.chat[data-estado="conversando"] .chat__form {
+  position: sticky;
+  bottom: 2.5rem;
+}
+
+.chat[data-estado="conversando"] .chat__aviso {
+  position: sticky;
+  bottom: 0.75rem;
+}

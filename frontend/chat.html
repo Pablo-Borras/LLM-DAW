@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat · ApuntesBot</title>
+
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var modo = sessionStorage.getItem("transicion");
+      if (modo) {
+        document.documentElement.classList.add("llegando");
+        if (modo === "zoom") document.documentElement.classList.add("llegando-zoom");
+        sessionStorage.removeItem("transicion");
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <!-- Fuentes que va probando la palabra "quieras" al cargar.
+       "&text=quieras" hace que solo se descarguen esas letras (pesa muy poco). -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Instrument+Serif:ital@1&family=Space+Mono:wght@700&family=Unbounded:wght@700&family=Pixelify+Sans:wght@600&family=Playfair+Display:ital,wght@1,800&display=block&text=quieras">
+
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/chat.css?v=3">
+</head>
+<body>
+  <div class="transicion" aria-hidden="true"></div>
+  <div class="portal portal--llegada" aria-hidden="true"></div>
+  <!-- Fondo del chat: halo central, haces de luz y motas (css/chat.css + js/fondo-chat.js) -->
+  <div class="fondo-chat" aria-hidden="true">
+    <div class="fondo-chat__halo"></div>
+    <div class="fondo-chat__haz fondo-chat__haz--1"></div>
+    <div class="fondo-chat__haz fondo-chat__haz--2"></div>
+    <canvas class="fondo-chat__motas"></canvas>
+    <div class="fondo-chat__vineta"></div>
+  </div>
+
+  <header class="nav">
+    <a class="nav__logo" href="index.html" data-transicion>
+      <span class="nav__logo-punto" aria-hidden="true"></span>
+      ApuntesBot
+    </a>
+    <nav class="nav__enlaces" aria-label="Principal">
+      <a class="boton" href="index.html" data-transicion>Volver al inicio</a>
+    </nav>
+  </header>
+
+  <!-- El atributo data-estado cambia de "vacio" a "conversando" al enviar el primer mensaje -->
+  <main class="chat" data-estado="vacio">
+    <h1 class="chat__titulo" data-entrada>
+      Pregunta lo que
+      <span class="quieras"><span class="quieras__texto">quieras</span></span>
+    </h1>
+
+    <ol class="chat__mensajes" aria-live="polite" aria-label="Conversación"></ol>
+
+    <form class="chat__form" data-entrada>
+      <label class="solo-lectores" for="pregunta">Tu pregunta</label>
+      <textarea id="pregunta" name="pregunta" rows="1" placeholder="Escribe tu duda" autocomplete="off" required></textarea>
+      <button class="chat__enviar" type="submit" aria-label="Enviar pregunta">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+
+    <ul class="chat__sugerencias" aria-label="Preguntas de ejemplo" data-entrada>
+      <li><button type="button">¿Qué es una clave foránea?</button></li>
+      <li><button type="button">Explícame el polimorfismo en Java</button></li>
+      <li><button type="button">Diferencia entre GET y POST</button></li>
+    </ul>
+
+    <p class="chat__aviso">ApuntesBot puede equivocarse. Compara sus respuestas con tus apuntes.</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/Flip.min.js"></script>
+
+  <script src="js/fondo-chat.js?v=2"></script>
+  <script src="js/nav.js?v=2"></script>
+  <script src="js/transicion.js?v=3"></script>
+  <script src="js/chat.js?v=2"></script>
+</body>
+</html>

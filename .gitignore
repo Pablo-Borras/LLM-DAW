@@ -1,0 +1,25 @@
+# Entorno de Python
+.venv/
+__pycache__/
+*.pyc
+
+# Configuración local
+.env
+
+# Apuntes: pueden tener derechos de autor, no se suben a GitHub
+data/apuntes/*
+!data/apuntes/.gitkeep
+
+# Base de datos vectorial y modelos generados
+data/chroma/
+*.gguf
+outputs/
+
+# Editor / sistema
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Configuración local de Claude Code
+.claude/

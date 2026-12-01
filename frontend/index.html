@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApuntesBot · Tus apuntes de DAW y DAM</title>
+  <meta name="description" content="Chatbot para resolver dudas de los ciclos de DAW y DAM.">
+
+  <!-- Antes de pintar nada: marca que hay JavaScript y si venimos de otra página -->
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var modo = sessionStorage.getItem("transicion");
+      if (modo) {
+        document.documentElement.classList.add("llegando");
+        if (modo === "zoom") document.documentElement.classList.add("llegando-zoom");
+        sessionStorage.removeItem("transicion");
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <!-- CSS recomendado de Lenis (necesario para que el smooth scroll funcione bien) -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/landing.css?v=4">
+</head>
+<body>
+  <div class="transicion" aria-hidden="true"></div>
+  <!-- Entrada al chat: zoom a través de las letras del botón central (js/zoom.js).
+       Solo se dibujan las letras (con el portal de colores dentro); el resto es
+       transparente y la página de detrás se va desvaneciendo con el zoom. -->
+  <div class="zoom" aria-hidden="true">
+    <svg class="zoom__svg">
+      <defs>
+        <!-- Los colores del portal (los mismos que .portal en base.css) -->
+        <radialGradient id="portal-azul" cx="0.28" cy="0.34" r="0.58">
+          <stop offset="0" stop-color="#4d7cff" stop-opacity="0.95"/>
+          <stop offset="0.7" stop-color="#4d7cff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="portal-morado" cx="0.74" cy="0.64" r="0.58">
+          <stop offset="0" stop-color="#9d5cff" stop-opacity="0.95"/>
+          <stop offset="0.7" stop-color="#9d5cff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="portal-cian" cx="0.62" cy="0.22" r="0.38">
+          <stop offset="0" stop-color="#3fe0ff" stop-opacity="0.55"/>
+          <stop offset="0.7" stop-color="#3fe0ff" stop-opacity="0"/>
+        </radialGradient>
+        <!-- La máscara: solo se ve lo que cae dentro de las letras -->
+        <mask id="zoom-mascara" maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000">
+          <text class="zoom__texto" text-anchor="middle" fill="#fff"></text>
+          <!-- al final se enciende entera: ya estamos dentro de la letra -->
+          <rect class="zoom__mascara-final" x="-100000" y="-100000" width="200000" height="200000" fill="#fff" opacity="0"/>
+        </mask>
+      </defs>
+      <g mask="url(#zoom-mascara)">
+        <!-- zoom.js ajusta estos rectángulos para que siempre llenen la pantalla -->
+        <rect class="zoom__capa" fill="#20235a"/>
+        <rect class="zoom__capa" fill="url(#portal-azul)"/>
+        <rect class="zoom__capa" fill="url(#portal-morado)"/>
+        <rect class="zoom__capa" fill="url(#portal-cian)"/>
+        <!-- el color con el que empiezan las letras (el del texto del botón) -->
+        <rect class="zoom__capa zoom__color-inicial"/>
+      </g>
+    </svg>
+    <!-- Al final aparece el mismo portal que usa chat.html al llegar:
+         así el último fotograma de aquí y el primero de allí son idénticos -->
+    <div class="portal zoom__portal-final"></div>
+  </div>
+  <div class="fondo" aria-hidden="true"><div class="fondo__puntos"></div><div class="fondo__luz"></div></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="index.html">
+      <span class="nav__logo-punto" aria-hidden="true"></span>
+      ApuntesBot
+    </a>
+    <nav class="nav__enlaces" aria-label="Principal">
+      <a href="asignaturas.html" data-transicion>Asignaturas</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a class="boton" href="chat.html" data-transicion>Abrir el chat</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ PORTADA ============ -->
+    <section class="portada">
+      <div class="portada__contenido">
+        <!-- TEXTO DE RELLENO: cambia el título cuando lo tengas -->
+        <h1 class="portada__titulo" data-entrada>Tus apuntes de DAW y DAM, ahora te responden</h1>
+        <p class="portada__texto" data-entrada>
+          Texto de relleno. Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+          sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+        <a class="boton-neon portada__boton" href="chat.html" data-transicion="zoom" data-entrada>
+          <span class="boton-neon__interior">Abrir el chat</span>
+        </a>
+      </div>
+
+      <p class="portada__scroll" data-entrada aria-hidden="true">
+        <span class="portada__scroll-linea"></span>
+        Desliza
+      </p>
+    </section>
+
+    <!-- ============ MÓDULOS (cinta en movimiento) ============ -->
+    <section class="modulos" id="modulos" aria-labelledby="modulos-titulo">
+      <h2 class="solo-lectores" id="modulos-titulo">Módulos que cubre</h2>
+      <div class="cinta">
+        <ul class="cinta__fila" data-direccion="-1">
+          <li><a href="asignaturas.html#programacion" data-transicion>Programación</a></li>
+          <li><a href="asignaturas.html#lenguaje-de-marcas" data-transicion>Lenguaje de Marcas</a></li>
+          <li><a href="asignaturas.html#entornos-de-desarrollo" data-transicion>Entornos de Desarrollo</a></li>
+          <li><a href="asignaturas.html#sistemas-informaticos" data-transicion>Sistemas Informáticos</a></li>
+          <li><a href="asignaturas.html#sostenibilidad" data-transicion>Sostenibilidad</a></li>
+          <li><a href="asignaturas.html#ipe" data-transicion>IPE</a></li>
+          <li><a href="asignaturas.html#base-de-datos" data-transicion>Base de Datos</a></li>
+          <li><a href="asignaturas.html#digitalizacion" data-transicion>Digitalización</a></li>
+        </ul>
+      </div>
+      <!-- Segunda fila: las mismas asignaturas en otro orden (decorativa: los lectores
+           de pantalla la ignoran y con el teclado no se llega a sus enlaces) -->
+      <div class="cinta cinta--secundaria" aria-hidden="true">
+        <ul class="cinta__fila" data-direccion="1">
+          <li><a href="asignaturas.html#base-de-datos" data-transicion tabindex="-1">Base de Datos</a></li>
+          <li><a href="asignaturas.html#sostenibilidad" data-transicion tabindex="-1">Sostenibilidad</a></li>
+          <li><a href="asignaturas.html#programacion" data-transicion tabindex="-1">Programación</a></li>
+          <li><a href="asignaturas.html#digitalizacion" data-transicion tabindex="-1">Digitalización</a></li>
+          <li><a href="asignaturas.html#ipe" data-transicion tabindex="-1">IPE</a></li>
+          <li><a href="asignaturas.html#entornos-de-desarrollo" data-transicion tabindex="-1">Entornos de Desarrollo</a></li>
+          <li><a href="asignaturas.html#sistemas-informaticos" data-transicion tabindex="-1">Sistemas Informáticos</a></li>
+          <li><a href="asignaturas.html#lenguaje-de-marcas" data-transicion tabindex="-1">Lenguaje de Marcas</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ DEMO (se fija en pantalla mientras haces scroll) ============ -->
+    <section class="demo" aria-labelledby="demo-titulo">
+      <div class="demo__interior">
+        <div class="demo__texto">
+          <h2 id="demo-titulo">Pregunta como se lo preguntarías a un compañero</h2>
+          <p>
+            Texto de relleno. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+            laboris nisi ut aliquip ex ea commodo consequat.
+          </p>
+        </div>
+
+        <!-- Conversación de ejemplo: los mensajes aparecen al hacer scroll -->
+        <div class="ventana" aria-label="Conversación de ejemplo">
+          <div class="ventana__barra" aria-hidden="true"><span></span><span></span><span></span></div>
+          <ol class="ventana__mensajes">
+            <li class="burbuja burbuja--usuario">¿Qué diferencia hay entre una clave primaria y una foránea?</li>
+            <li class="burbuja burbuja--bot">
+              <p>La <strong>clave primaria</strong> identifica cada fila de una tabla. La <strong>foránea</strong> apunta a la clave primaria de otra tabla para relacionarlas.</p>
+              <pre><code>CREATE TABLE pedido (
+  id INT PRIMARY KEY,
+  cliente_id INT,
+  FOREIGN KEY (cliente_id)
+    REFERENCES cliente(id)
+);</code></pre>
+            </li>
+            <li class="burbuja burbuja--usuario">¿Y puede haber varias foráneas en una tabla?</li>
+            <li class="burbuja burbuja--bot">
+              <p>Sí. Una tabla puede tener tantas claves foráneas como relaciones necesite.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO FUNCIONA ============ -->
+    <section class="pasos" id="como-funciona" aria-labelledby="pasos-titulo">
+      <h2 id="pasos-titulo" class="pasos__titulo">Cómo funciona</h2>
+      <ol class="pasos__lista">
+        <li class="paso">
+          <span class="paso__numero" aria-hidden="true">1</span>
+          <h3>Escribe tu duda</h3>
+          <p>Texto de relleno. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+        </li>
+        <li class="paso">
+          <span class="paso__numero" aria-hidden="true">2</span>
+          <h3>Busca en los apuntes</h3>
+          <p>Texto de relleno. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</p>
+        </li>
+        <li class="paso">
+          <span class="paso__numero" aria-hidden="true">3</span>
+          <h3>Te lo explica paso a paso</h3>
+          <p>Texto de relleno. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ LLAMADA FINAL ============ -->
+    <section class="final" aria-labelledby="final-titulo">
+      <h2 id="final-titulo">¿Tienes examen esta semana?</h2>
+      <p>Texto de relleno. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.</p>
+      <a class="boton-neon" href="chat.html" data-transicion>
+        <span class="boton-neon__interior">Abrir el chat</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>ApuntesBot · Proyecto personal de 1º de DAW</p>
+    <a href="https://github.com/">GitHub</a>
+  </footer>
+
+  <!-- Librerías (versiones fijas para que nada cambie sin que tú lo decidas) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+
+  <script src="js/fondo.js?v=2"></script>
+  <script src="js/nav.js?v=2"></script>
+  <script src="js/transicion.js?v=3"></script>
+  <script src="js/zoom.js?v=2"></script>
+  <script src="js/landing.js?v=4"></script>
+</body>
+</html>

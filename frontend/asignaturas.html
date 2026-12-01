@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asignaturas · ApuntesBot</title>
+  <meta name="description" content="Las asignaturas de 1º de DAW y DAM y el temario de cada una.">
+
+  <!-- Antes de pintar nada: marca que hay JavaScript y si venimos de otra página -->
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      var modo = sessionStorage.getItem("transicion");
+      if (modo) {
+        document.documentElement.classList.add("llegando");
+        if (modo === "zoom") document.documentElement.classList.add("llegando-zoom");
+        sessionStorage.removeItem("transicion");
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/asignaturas.css?v=2">
+</head>
+<body>
+  <div class="transicion" aria-hidden="true"></div>
+  <div class="fondo" aria-hidden="true"><div class="fondo__puntos"></div><div class="fondo__luz"></div></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="index.html" data-transicion>
+      <span class="nav__logo-punto" aria-hidden="true"></span>
+      ApuntesBot
+    </a>
+    <nav class="nav__enlaces" aria-label="Principal">
+      <a href="index.html" data-transicion>Inicio</a>
+      <a href="asignaturas.html" aria-current="page">Asignaturas</a>
+      <a class="boton" href="chat.html" data-transicion>Abrir el chat</a>
+    </nav>
+  </header>
+
+  <main class="temario">
+    <header class="temario__cabecera">
+      <h1 class="temario__titulo" data-entrada>Asignaturas</h1>
+      <p class="temario__intro" data-entrada>
+        Las ocho asignaturas de primero de DAW y DAM y lo que se ve en cada una.
+        Puedes preguntarle al chat por cualquiera de estos temas.
+      </p>
+    </header>
+
+    <div class="temario__cuerpo">
+      <!-- Índice: lo rellena js/asignaturas.js con los datos de data/asignaturas.json -->
+      <nav class="indice" aria-label="Asignaturas" data-entrada>
+        <ol class="indice__lista"></ol>
+      </nav>
+
+      <!-- Una sección por asignatura (también la rellena js/asignaturas.js) -->
+      <div class="temario__lista">
+        <p class="temario__estado">Cargando el temario…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>ApuntesBot · Proyecto personal de 1º de DAW</p>
+    <a href="https://github.com/">GitHub</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+
+  <script src="js/fondo.js?v=2"></script>
+  <script src="js/nav.js?v=2"></script>
+  <script src="js/transicion.js?v=3"></script>
+  <script src="js/asignaturas.js?v=2"></script>
+</body>
+</html>

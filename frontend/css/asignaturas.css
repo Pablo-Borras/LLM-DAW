@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Página de asignaturas y temarios
+   - En pantallas grandes: índice fijo a la izquierda y temarios a la derecha.
+   - En el móvil: el índice es una fila que se desliza, fija bajo el nav.
+   ========================================================================== */
+
+.temario {
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  padding: calc(var(--nav-alto) + clamp(2.5rem, 8vw, 5rem)) var(--lado) 4rem;
+}
+
+/* --- Cabecera --------------------------------------------------------------- */
+
+.temario__cabecera {
+  max-width: 40rem;
+  margin-bottom: clamp(2.5rem, 7vw, 4.5rem);
+}
+
+.temario__titulo {
+  margin: 0 0 1rem;
+  font-size: var(--t-5);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.temario__intro {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: var(--t-2);
+  line-height: 1.5;
+}
+
+/* --- Índice + lista ---------------------------------------------------------- */
+
+.temario__cuerpo {
+  display: grid;
+  /* minmax(0, 1fr) y min-width: 0: sin esto, el índice del móvil (una fila
+     muy larga) obligaría a la columna a ser tan ancha como la fila entera */
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.temario__cuerpo > * {
+  min-width: 0;
+}
+
+.indice {
+  position: sticky;
+  top: calc(var(--nav-alto) + 2rem);
+}
+
+.indice__lista {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indice__enlace {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0;
+  color: var(--texto-suave);
+  font-size: var(--t-1);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+/* El puntito de color: se enciende en la asignatura que estás leyendo */
+.indice__enlace::before {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--borde);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.indice__enlace:hover {
+  color: var(--texto);
+}
+
+.indice__enlace[aria-current="true"] {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.indice__enlace[aria-current="true"]::before {
+  background: linear-gradient(135deg, var(--azul), var(--morado));
+  box-shadow: 0 0 10px rgb(157 92 255 / 0.8);
+}
+
+.temario__estado {
+  color: var(--texto-suave);
+}
+
+/* --- Cada asignatura ---------------------------------------------------------- */
+
+.asignatura {
+  padding: clamp(2rem, 5vw, 3rem) 0;
+  border-top: 1px solid var(--borde);
+}
+
+.asignatura:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.asignatura__nombre {
+  margin: 0;
+  font-size: var(--t-4);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* El nombre oficial, solo cuando es distinto del corto */
+.asignatura__oficial {
+  margin: 0.5rem 0 0;
+  color: var(--acento);
+  font-size: var(--t-0);
+}
+
+.asignatura__resumen {
+  max-width: 38rem;
+  margin: 1rem 0 0;
+  color: var(--texto-suave);
+  line-height: 1.6;
+}
+
+/* Los temas: lista numerada, el número en la fuente de código */
+.asignatura__temas {
+  display: grid;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tema {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 0.25rem 0.75rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid rgb(38 43 87 / 0.6);
+}
+
+.tema__numero {
+  padding-top: 0.15rem;
+  color: var(--acento);
+  font-family: var(--fuente-codigo);
+  font-size: var(--t-0);
+}
+
+.tema__titulo {
+  margin: 0;
+  font-size: var(--t-1);
+  font-weight: 600;
+}
+
+.tema__puntos {
+  grid-column: 2;
+  margin: 0;
+  max-width: 40rem;
+  color: var(--texto-suave);
+  font-size: var(--t-0);
+  line-height: 1.55;
+}
+
+/* Al llegar desde un enlace (#programacion, etc.) la asignatura se ilumina un momento */
+.asignatura--destacada .asignatura__nombre {
+  animation: destacar 1.8s ease-out;
+}
+
+@keyframes destacar {
+  0%,
+  30% {
+    text-shadow: 0 0 18px rgb(157 92 255 / 0.9), 0 0 40px rgb(77 124 255 / 0.6);
+  }
+  100% {
+    text-shadow: 0 0 0 rgb(157 92 255 / 0), 0 0 0 rgb(77 124 255 / 0);
+  }
+}
+
+/* --- Pie --------------------------------------------------------------------- */
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem var(--lado);
+  border-top: 1px solid var(--borde);
+  color: var(--texto-suave);
+  font-size: var(--t-0);
+}
+
+.pie a {
+  color: inherit;
+}
+
+/* --- Móvil: el índice pasa a ser una fila deslizable bajo el nav ------------- */
+
+@media (max-width: 56rem) {
+  .temario__cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .indice {
+    top: var(--nav-alto);
+    z-index: 10;
+    margin: 0 calc(var(--lado) * -1);
+    padding: 0.5rem var(--lado);
+    background: rgb(9 11 31 / 0.82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .indice__lista {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .indice__lista::-webkit-scrollbar {
+    display: none;
+  }
+
+  .indice__enlace {
+    white-space: nowrap;
+    font-size: var(--t-0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asignatura--destacada .asignatura__nombre {
+    animation: none;
+  }
+}
+
+/* En el nav, la página en la que estás */
+.nav__enlaces a[aria-current="page"] {
+  color: var(--texto);
+}

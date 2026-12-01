@@ -1,0 +1,470 @@
+/* ==========================================================================
+   Estilos compartidos por todas las páginas
+   Idea visual: minimalista y oscura, azul y morado. Un fondo con luz que
+   sigue al ratón y un borde de neón en los botones principales.
+   ========================================================================== */
+
+:root {
+  /* Paleta */
+  --fondo: #090b1f;          /* fondo principal (azul noche) */
+  --superficie: #12152f;     /* cajas, burbujas */
+  --superficie-2: #1b1f44;   /* superficies al pasar el ratón */
+  --borde: #262b57;          /* bordes finos */
+  --texto: #eceefd;          /* texto principal */
+  --texto-suave: #9ca2cc;    /* texto secundario */
+  --azul: #4d7cff;
+  --morado: #9d5cff;
+  --rosa: #ff5cc8;
+  --cian: #3fe0ff;
+  --acento: #8b7bff;         /* acento principal (entre azul y morado) */
+  --acento-2: #9d5cff;
+
+  /* Tipografía */
+  --fuente: "Bricolage Grotesque", system-ui, sans-serif;
+  --fuente-codigo: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Escala tipográfica (ratio ~1.333) */
+  --t-0: 0.875rem;
+  --t-1: 1rem;
+  --t-2: 1.333rem;
+  --t-3: 1.777rem;
+  --t-4: clamp(2rem, 4vw + 1rem, 3.2rem);
+  --t-5: clamp(2.6rem, 7vw + 1rem, 6.2rem);
+
+  --ancho: 72rem;
+  --lado: clamp(1rem, 4vw, 2.5rem);
+  --nav-alto: 4.25rem;
+}
+
+/* Ángulo animable para el borde de neón (los navegadores modernos lo soportan) */
+@property --angulo {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: var(--t-1);
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--morado);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cian);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- Fondo reactivo al ratón (lo mueve js/fondo.js) ----------------------- */
+
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 12% 8%, rgba(77, 124, 255, 0.16), transparent 70%),
+    radial-gradient(50% 50% at 92% 88%, rgba(157, 92, 255, 0.16), transparent 70%);
+  --mx: 50vw;
+  --my: 40vh;
+}
+
+/* Rejilla de puntos que solo se ve cerca del ratón */
+.fondo__puntos {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(200, 205, 255, 0.22) 1px, transparent 1.6px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(circle 260px at var(--mx) var(--my), #000, transparent);
+  mask-image: radial-gradient(circle 260px at var(--mx) var(--my), #000, transparent);
+}
+
+/* Luz grande y difusa que persigue al ratón con retraso */
+.fondo__luz {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(118, 92, 255, 0.2), rgba(77, 124, 255, 0.08) 40%, transparent 65%);
+  translate: -50% -50%;
+  will-change: transform;
+}
+
+/* --- Navegación -------------------------------------------------------- */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-alto);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 var(--lado);
+  background: linear-gradient(rgba(9, 11, 31, 0.85), transparent);
+}
+
+/* Al bajar, el nav gana un fondo oscuro translúcido con desenfoque para que
+   el contenido no se mezcle con él. Va en un ::before porque los degradados
+   no se pueden animar, pero la opacidad sí. La clase la pone js/nav.js. */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(9, 11, 31, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid rgba(139, 123, 255, 0.14);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.nav--fondo::before {
+  opacity: 1;
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+/* Logo: una pequeña esfera de luz */
+.nav__logo-punto {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--cian) 25%, var(--morado) 70%);
+  box-shadow: 0 0 14px rgba(157, 92, 255, 0.7);
+}
+
+.nav__enlaces {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  font-size: var(--t-0);
+}
+
+.nav__enlaces a:not(.boton) {
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+
+.nav__enlaces a:not(.boton):hover {
+  color: var(--texto);
+}
+
+@media (max-width: 40rem) {
+  .nav__enlaces a:not(.boton) {
+    display: none;
+  }
+}
+
+/* --- Botones ----------------------------------------------------------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: rgba(18, 21, 47, 0.7);
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.boton:hover {
+  background: var(--superficie-2);
+  border-color: var(--texto-suave);
+}
+
+/* Botón con borde de neón (estilo búsqueda con IA) + anillo de luz
+   Estructura:  <a class="boton-neon"><span class="boton-neon__interior">Texto</span></a>
+   - el <span>  -> el botón: relleno oscuro con un borde de degradado de colores
+   - ::after    -> el resplandor de colores detrás del botón
+   - ::before   -> un anillo pegado al borde del botón, con un arco
+                   de luz que da vueltas al pasar el ratón
+   Con la clase .boton-neon--entrada el anillo da una sola vuelta al aparecer
+   (la pone el JavaScript). */
+.boton-neon {
+  /* Colores del arco del anillo (los de la paleta): azul -> morado -> cian y un
+     hueco transparente. Ese hueco hace que parezca una luz que gira. */
+  --anillo: var(--azul) 0%, var(--morado) 16%, #b48cff 28%, var(--cian) 42%,
+    rgb(77 124 255 / 0) 56%, rgb(77 124 255 / 0) 76%, var(--azul) 100%;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  border-radius: 999px;
+  color: var(--texto);
+  font-size: var(--t-2);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.boton-neon__interior {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2.1rem;
+  border: 1.5px solid transparent;
+  border-radius: inherit;
+  /* Dos fondos: el relleno oscuro (dentro) y el degradado de colores (en el borde) */
+  background:
+    linear-gradient(180deg, #171a3a, #0e1029) padding-box,
+    conic-gradient(var(--azul), var(--morado), var(--rosa), var(--cian), var(--azul)) border-box;
+}
+
+.boton-neon::before,
+.boton-neon::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* El resplandor: el degradado completo, desenfocado */
+.boton-neon::after {
+  z-index: -1;
+  inset: -3px;
+  /* el degradado tiene que escribirse aquí (no en :root) para que --angulo se anime */
+  background: conic-gradient(from var(--angulo), var(--azul), var(--morado), var(--rosa), var(--cian), var(--azul));
+  filter: blur(16px);
+  opacity: 0.3;
+  animation: neon-girar 2.6s linear infinite paused;
+  transition: opacity 0.4s, filter 0.4s;
+}
+
+/* El anillo: un borde de 4px pegado al botón; se recorta el centro */
+.boton-neon::before {
+  inset: -4px; /* igual que el grosor: así queda justo pegado al botón */
+  padding: 4px; /* grosor de la luz */
+  background: conic-gradient(from var(--angulo), var(--anillo));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  /* gira siempre, aunque no se vea: así al pasar el ratón ya está en marcha */
+  animation: neon-girar 2s linear infinite;
+  transition: opacity 0.35s;
+}
+
+/* Al pasar el ratón: aparece el anillo y el resplandor crece y gira */
+.boton-neon:hover::before,
+.boton-neon:focus-visible::before {
+  opacity: 1;
+}
+
+.boton-neon:hover::after,
+.boton-neon:focus-visible::after {
+  opacity: 0.8;
+  filter: blur(22px);
+  animation-play-state: running;
+}
+
+.boton-neon:focus-visible {
+  outline: none; /* el anillo ya marca el foco */
+}
+
+/* Vuelta de entrada: la luz aparece, da una vuelta y se apaga */
+.boton-neon--entrada::before {
+  animation:
+    entrada-giro 3.2s cubic-bezier(0.3, 0, 0.15, 1) both,
+    entrada-anillo 3.2s ease-in-out both;
+}
+
+@keyframes neon-girar {
+  to {
+    --angulo: 360deg;
+  }
+}
+
+@keyframes entrada-giro {
+  from {
+    --angulo: -120deg;
+  }
+  to {
+    --angulo: 360deg;
+  }
+}
+
+@keyframes entrada-anillo {
+  0% { opacity: 0; }
+  28%, 55% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton-neon::before,
+  .boton-neon::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* --- Transición entre páginas ------------------------------------------- */
+/* Un panel que sube y tapa la pantalla al cambiar de página. */
+
+.transicion {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: linear-gradient(160deg, #1b1f50, var(--fondo) 60%);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+/* Al llegar desde otra página empieza tapando (lo pone un script del <head>) */
+.llegando .transicion {
+  transform: scaleY(1);
+}
+
+/* --- Entrada al chat con zoom a través de las letras (js/zoom.js) ---------- */
+
+/* El "portal": lo que se ve a través de las letras. Al final del zoom ocupa
+   toda la pantalla, y chat.html empieza con él y lo desvanece. */
+.portal {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 60% at 28% 34%, rgb(77 124 255 / 0.95), transparent 70%),
+    radial-gradient(55% 60% at 74% 64%, rgb(157 92 255 / 0.95), transparent 70%),
+    radial-gradient(35% 40% at 62% 22%, rgb(63 224 255 / 0.55), transparent 70%),
+    #20235a;
+}
+
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zoom__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* El color con el que empiezan las letras (el del texto del botón).
+   Se va desvaneciendo con el zoom y deja ver el portal (lo controla zoom.js). */
+.zoom__color-inicial {
+  fill: var(--texto);
+}
+
+/* El portal final (encima del SVG): empieza invisible, lo enciende zoom.js */
+.zoom__portal-final {
+  opacity: 0;
+}
+
+/* La fuente, el tamaño y la posición los copia zoom.js del botón pulsado */
+.zoom__texto {
+  white-space: pre;
+}
+
+/* En chat.html: el portal tapa la página al llegar desde el zoom */
+.portal--llegada {
+  position: fixed;
+  z-index: 100;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* El mismo tamaño con el que termina el zoom en index.html (ESCALA_FINAL) */
+.llegando-zoom .portal--llegada {
+  visibility: visible;
+  opacity: 1;
+  transform: scale(1.3);
+}
+
+.llegando-zoom .transicion {
+  transform: scaleY(0);
+}
+
+/* Elementos que se animan al cargar: ocultos hasta que GSAP los muestre */
+.js [data-entrada] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-entrada] {
+    visibility: visible;
+  }
+  .llegando .transicion {
+    transform: scaleY(0);
+  }
+}
